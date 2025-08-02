@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Operations Center Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Security Alert Script -->
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('alert') === 'breach') {
+        setTimeout(() => {
+          const alertDiv = document.createElement('div');
+          alertDiv.id = 'securityBreachOverlay';
+          alertDiv.innerHTML = `
+            <div style="
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background: rgba(0, 0, 0, 0.5);
+              z-index: 10000;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: 'Segoe UI', sans-serif;
+            ">
+              <div style="
+                background: #1a1d29;
+                border: 3px solid #e74c3c;
+                border-radius: 12px;
+                padding: 40px;
+                text-align: center;
+                color: #ffffff;
+                max-width: 600px;
+                box-shadow: 0 0 50px rgba(231, 76, 60, 0.8);
+              ">
+                <h1 style="
+                  font-size: 36px;
+                  margin-bottom: 20px;
+                  color: #e74c3c;
+                  animation: shake 0.5s infinite;
+                ">🚨 SECURITY BREACH DETECTED 🚨</h1>
+                <p style="font-size: 18px; margin-bottom: 15px;">UNAUTHORIZED ACCESS ATTEMPT TO CLASSIFIED FILES</p>
+                <div style="
+                  background: rgba(231, 76, 60, 0.1);
+                  border: 1px solid #e74c3c;
+                  padding: 20px;
+                  margin: 20px 0;
+                  border-radius: 8px;
+                  text-align: left;
+                ">
+                  <p><strong>Alert Level:</strong> CRITICAL</p>
+                  <p><strong>Source IP:</strong> 192.168.1.100</p>
+                  <p><strong>Target:</strong> Top Secret Documents</p>
+                  <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
+                  <p><strong>Status:</strong> MONITORING & LOGGING</p>
+                  <p><strong>Action:</strong> Access Denied - Security Protocols Activated</p>
+                </div>
+                <p>All security measures have been automatically triggered.</p>
+                <p>This incident has been logged and reported to security personnel.</p>
+                <button onclick="document.getElementById('securityBreachOverlay').remove()" style="
+                  margin-top: 20px;
+                  background: #e74c3c;
+                  color: white;
+                  border: none;
+                  padding: 12px 24px;
+                  font-size: 16px;
+                  font-weight: bold;
+                  border-radius: 6px;
+                  cursor: pointer;
+                ">ACKNOWLEDGE ALERT</button>
+              </div>
+            </div>
+          `;
+
+          const style = document.createElement('style');
+          style.textContent = `
+            @keyframes shake {
+              0%, 100% { transform: translateX(0); }
+              25% { transform: translateX(-5px); }
+              75% { transform: translateX(5px); }
+            }
+          `;
+          document.head.appendChild(style);
+          document.body.appendChild(alertDiv);
+        }, 4000); // 4 seconds delay
+      }
+    </script>
+  </body>
+</html>

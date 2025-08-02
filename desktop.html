@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulated Windows Desktop</title>
+  <style>
+    body {
+      margin: 0;
+      background: url('https://s7d1.scene7.com/is/image/kyndryl/alinma-bank-cyber-security-16x9?qlt=85&wid=1200') no-repeat center center fixed;
+      background-size: cover;
+      font-family: sans-serif;
+    }
+    .desktop {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 40px;
+    }
+    .icon {
+      width: 100px;
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .icon:hover {
+      transform: scale(1.1);
+    }
+    .icon img {
+      width: 64px;
+      height: 64px;
+    }
+    .alert {
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      font-size: 18px;
+      display: none;
+    }
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.7);
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+    .taskbar img {
+      height: 24px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="icon" onclick="accessTopSecret()">
+      <img src="https://icons.iconarchive.com/icons/dtafalonso/yosemite-flat/256/Folder-Documents-icon.png" alt="Top Secret" />
+      <div>To Secret</div>
+    </div>
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/google-chrome-icon.png" alt="Chrome" />
+      <div>Chrome</div>
+    </div><br>
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/vlc-icon.png" alt="VLC" />
+      <div>VLC Player</div>
+    </div>
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/system-file-manager-icon.png" alt="Explorer" />
+      <div>File Explorer</div>
+    </div><br>
+  
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/accessories-text-editor-icon.png" alt="Notepad" />
+      <div>Notepad</div>
+    </div>
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/libreoffice-writer-icon.png" alt="Word" />
+      <div>Word</div>
+    </div><br>
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/libreoffice-calc-icon.png" alt="Excel" />
+      <div>Excel</div>
+    </div>
+   
+    <div class="icon">
+      <img src="https://icons.iconarchive.com/icons/papirus-team/papirus-apps/256/firefox-icon.png" alt="Firefox" />
+      <div>Firefox</div>
+    </div>
+  </div>
+
+
+  <script>
+    function accessTopSecret() {
+      // Redirect to dashboard with breach alert parameter
+      window.location.href = 'dashboard.html?alert=breach';
+    }
+
+    function accessTopSecret() {
+      // Redirect to dashboard with breach alert parameter
+      window.location.href = 'index.html?alert=breach';
+    }
+  </script>
+</body>
+</html>

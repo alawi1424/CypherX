@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Attack Prediction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      max-width: 750px;
+      width: 100%;
+    }
+    h2 {
+      font-size: 24px;
+      text-align: center;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 30px;
+    }
+    .form-group label {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+      margin-bottom: 10px;
+    }
+    .form-group .full-width {
+      grid-column: span 2;
+    }
+    button {
+      width: 50%;
+      padding: 14px;
+      background: #2962ff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-top: 24px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .no-attack {
+      background: #e9fbe5;
+      color: #2e7d32;
+      border: 1px solid #b2dfdb;
+    }
+    .attack {
+      background: #fdecea;
+      color: #c62828;
+      border: 1px solid #f5b7b1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Network Attack Prediction</h2>
+    <form id="predict-form" class="form-group">
+      <div>
+        <label for="ct_dst_sport_ltm">Connections to Same Port</label>
+        <input type="number" id="ct_dst_sport_ltm" name="ct_dst_sport_ltm" min="1" max="38" required>
+      </div>
+      <div>
+        <label for="sttl">Source TTL</label>
+        <input type="number" id="sttl" name="sttl" min="0" max="255" required>
+      </div>
+      <div>
+        <label for="swin">Source Window Size</label>
+        <input type="number" id="swin" name="swin" min="0" max="255" required>
+      </div>
+      <div>
+        <label for="proto">Protocol</label>
+        <select id="proto" name="proto" required>
+          <option value="0">TCP</option>
+          <option value="1">UDP</option>
+          <option value="2">ICMP</option>
+        </select>
+      </div>
+      <div>
+        <label for="ct_dst_src_ltm">Connections between Same IPs</label>
+        <input type="number" id="ct_dst_src_ltm" name="ct_dst_src_ltm" min="1" max="63" required>
+      </div>
+      <div>
+        <label for="ct_state_ttl">State/TTL Combinations</label>
+        <input type="number" id="ct_state_ttl" name="ct_state_ttl" min="0" max="6" required>
+      </div>
+      <div>
+        <label for="dbytes">Destination Bytes</label>
+        <input type="number" id="dbytes" name="dbytes" min="0" max="14657531" required>
+      </div>
+      <div>
+        <label for="tcprtt">TCP Round Trip Time</label>
+        <input type="number" step="any" id="tcprtt" name="tcprtt" min="0" max="3.821465" required>
+      </div>
+      <div>
+        <label for="smean">Mean Source Packet Size</label>
+        <input type="number" id="smean" name="smean" min="24" max="1504" required>
+      </div>
+      <div>
+        <label for="service">Service Type</label>
+        <select id="service" name="service" required>
+          <option value="0">-</option>
+          <option value="1">http</option>
+          <option value="2">ftp</option>
+          <option value="3">dns</option>
+        </select>
+      </div>
+      <div class="full-width">
+        <label for="ct_srv_dst">Connections to Same Service</label>
+        <input type="number" id="ct_srv_dst" name="ct_srv_dst" min="1" max="62" required>
+      </div>
+      <div class="full-width">
+        <center><button type="submit">Predict</button></center>
+      </div>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("predict-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const values = Object.fromEntries(formData.entries());
+      for (let key in values) {
+        values[key] = parseFloat(values[key]);
+      }
+      const resultDiv = document.getElementById("result");
+      resultDiv.className = "result";
+      try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values)
+        });
+        const result = await response.json();
+        if (result.prediction === 0) {
+          resultDiv.innerText = "✅ Prediction: No Attack Detected";
+          resultDiv.classList.add("no-attack");
+        } else {
+          resultDiv.innerText = "🚨 Prediction: Attack Present";
+          resultDiv.classList.add("attack");
+        }
+      } catch (err) {
+        resultDiv.innerText = `❌ Error: ${err.message}`;
+        resultDiv.classList.add("attack");
+      }
+    });
+  </script>
+</body>
+</html>
